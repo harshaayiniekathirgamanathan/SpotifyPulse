@@ -1,0 +1,19 @@
+# =============================================================
+# SpotifyPulse project settings (not secret)
+# Secrets and connection details live in .env, NEVER here.
+# =============================================================
+
+project:
+  name: SpotifyPulse
+
+# MinIO object storage: one bucket per medallion layer
+storage:
+  buckets:
+    bronze: spotifypulse-bronze
+    silver: spotifypulse-silver
+    gold: spotifypulse-gold
+
+# PostgreSQL data warehouse schemas (star schema, separate from the MinIO data lake)
+warehouse:
+  schemas:
+    dwh: dwh

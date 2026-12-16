@@ -1,0 +1,65 @@
+# =============================================================
+# SpotifyPulse .gitignore
+# Ignores generated files, local environments, secrets and data.
+# Source code and config files (*.py, *.yaml, *.json, *.sql) are
+# NOT ignored globally.
+# =============================================================
+
+# ---------- Environment variables / secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- VS Code ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+*.code-workspace
+
+# ---------- Data files ----------
+# Local data folders (raw downloads, MinIO local mirror, exports)
+/data/
+# Columnar/binary data formats that are never source code
+*.parquet
+*.avro
+*.feather
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Power BI ----------
+# Power BI temp/lock files (keep .pbix/.pbit decisions for later)
+~$*.pbix
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini

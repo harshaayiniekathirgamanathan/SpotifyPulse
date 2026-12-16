@@ -1,0 +1,16 @@
+# SpotifyPulse: initial Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Data processing
+pandas>=2.2
+
+# Object storage (MinIO)
+minio>=7.2
+
+# Data warehouse (PostgreSQL)
+psycopg2-binary>=2.9
+SQLAlchemy>=2.0
+
+# Configuration
+python-dotenv>=1.0
+PyYAML>=6.0
