@@ -3,13 +3,18 @@
 
 # Data processing
 pandas>=2.2
+pyarrow>=17  # Parquet engine for the Silver layer
 
 # Object storage (MinIO)
 minio>=7.2
+urllib3>=2.0  # imported directly for MinIO timeouts/retries
 
 # Data warehouse (PostgreSQL)
 psycopg2-binary>=2.9
 SQLAlchemy>=2.0
+
+# HTTP client (Spotify Web API)
+requests>=2.32
 
 # Configuration
 python-dotenv>=1.0

@@ -1,0 +1,30 @@
+# =============================================================
+# SpotifyPulse: local infrastructure
+# Credentials are read from .env (never hardcoded here).
+# Start:  docker compose up -d
+# Stop:   docker compose down        (data is kept in the volume)
+# =============================================================
+
+name: spotifypulse
+
+services:
+  minio:
+    # Chainguard build of MinIO (official minio/minio images are no longer
+    # published). Entrypoint is /usr/bin/minio and it runs as non-root UID 65532.
+    image: cgr.dev/chainguard/minio:latest
+    container_name: spotifypulse-minio
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:?Set MINIO_ACCESS_KEY in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in .env}
+    ports:
+      - "127.0.0.1:9000:9000"   # S3 API (used by Python)
+      - "127.0.0.1:9001:9001"   # Web console
+    volumes:
+      # A new named volume copies the image's /data directory (writable by
+      # UID 65532), so no permission changes are needed.
+      - minio_data:/data
+    restart: unless-stopped
+
+volumes:
+  minio_data:
